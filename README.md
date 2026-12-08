@@ -6,3 +6,7 @@
 
 - `npm install` — установка зависимостей
 - `npm start` — запуск сервера
+
+## Запуск
+npm install
+npm start
