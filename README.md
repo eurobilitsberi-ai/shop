@@ -1,4 +1,4 @@
-# Shop API
+# Shop API 8
 
 Проект интернет-магазина с базовым API на Express и MySQL.
 
