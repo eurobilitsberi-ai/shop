@@ -17,3 +17,6 @@ npm start
 
  ## Использование
   curl http://localhost:3000/health
+
+## Команда
+- Ваше Имя (eurobilitsberi-ai)
