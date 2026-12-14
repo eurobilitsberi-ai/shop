@@ -1,0 +1,14 @@
+@startuml
+actor Клиент as Client
+participant "Express API" as API
+database MySQL
+
+Client -> API : GET /devices
+API -> MySQL : SELECT * FROM devices
+MySQL --> API : строки таблицы
+alt устройства найдены
+  API --> Client : 200 OK (JSON)
+else ничего нет
+  API --> Client : 200 OK (пустой массив)
+end
+@enduml
