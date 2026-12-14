@@ -1,0 +1,32 @@
+@startuml
+class User {
+  +id: int
+  +name: string
+  +email: string
+}
+
+class Device {
+  +id: int
+  +name: string
+  +type: string
+  +status: string
+}
+
+class Sensor {
+  +id: int
+  +name: string
+  +type: string
+  +value: decimal
+}
+
+class Scenario {
+  +id: int
+  +name: string
+  +condition: string
+  +action: string
+}
+
+User "1" --> "0..*" Device : владеет
+User "1" --> "0..*" Scenario : настраивает
+Device "1" *-- "0..*" Sensor : содержит
+@enduml

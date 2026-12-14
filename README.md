@@ -19,3 +19,14 @@ curl http://localhost:3000/health
 
 ## Команда
 - Ваше Имя (eurobilitsberi-ai)
+
+## Диаграммы
+
+### Варианты использования
+![Use case](docs/diagrams/usecase.png)
+
+### Классы
+![Classes](docs/diagrams/classes.png)
+
+### Последовательность
+![Sequence](docs/diagrams/sequence.png)
