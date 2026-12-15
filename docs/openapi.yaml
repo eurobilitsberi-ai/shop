@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Smart Home API
+  version: 0.1.0
+  description: Учебный API умного дома
+servers:
+  - url: http://localhost:3000
+paths:
+  /health:
+    get:
+      summary: Проверка работоспособности
+      responses:
+        '200':
+          description: Сервер работает
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /devices:
+    get:
+      summary: Список устройств
+      responses:
+        '200':
+          description: Массив устройств
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+  /devices/{id}:
+    get:
+      summary: Устройство по идентификатору
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Устройство найдено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+        '400':
+          description: Некорректный идентификатор
+        '404':
+          description: Устройство не найдено
+components:
+  schemas:
+    Device:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Лампа в гостиной
+        type:
+          type: string
+          example: light
+        status:
+          type: string
+          example: 'on'
