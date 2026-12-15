@@ -30,3 +30,5 @@ curl http://localhost:3000/health
 
 ### Последовательность
 ![Sequence](docs/diagrams/sequence.png)
+
+###
