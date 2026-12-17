@@ -1,5 +1,4 @@
 const express = require('express');
-const pool = require('./db');
 const { getDevices, getDeviceById } = require('./devices');
 const { calculateTotal } = require('./price');
 const { version } = require('../package.json');
