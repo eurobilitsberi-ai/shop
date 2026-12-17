@@ -35,3 +35,19 @@ app.get('/devices/:id', async (req, res) => {
 
 app.get('/version', (req, res) => res.json({ version }));
 app.listen(port, () => console.log(`Server on port ${port}`));
+const { calculateTotal } = require('./price');
+
+app.use(express.json());
+
+app.post('/cart/total', (req, res) => {
+  const items = req.body && req.body.items;
+  if (!Array.isArray(items)) {
+    return res.status(400).json({ error: 'items должен быть массивом' });
+  }
+  try {
+    res.json({ total: calculateTotal(items) });
+  } catch (err) {
+    console.error(err);
+    res.status(400).json({ error: err.message });
+  }
+});
