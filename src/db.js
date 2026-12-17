@@ -30,7 +30,7 @@ async function initDb() {
     `);
     console.log('Таблицы готовы');
   } catch (err) {
-    console.error('Ошибка при создании таблицы:', err.message);  // ← вот сюда
+    console.error('Ошибка при создании таблицы:', err.message); // ← вот сюда
   }
 }
 

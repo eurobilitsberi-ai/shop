@@ -9,7 +9,6 @@ import pymysql
 from dotenv import load_dotenv
 
 logger = logging.getLogger("shop.report")
-DISCOUNT_PERCENT = Decimal("10")
 
 
 def load_config() -> dict:
@@ -34,10 +33,7 @@ def category_exists(conn, name: str) -> bool:
 
 
 def fetch_products(conn, category=None) -> list:
-    sql = (
-        "SELECT p.name, p.price FROM products p "
-        "JOIN categories c ON c.id = p.category_id"
-    )
+    sql = "SELECT p.name, p.price FROM products p JOIN categories c ON c.id = p.category_id"
     params = ()
     if category:
         sql += " WHERE c.name = %s"
