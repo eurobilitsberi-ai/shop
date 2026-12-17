@@ -17,6 +17,23 @@ module.exports = [
       'no-unused-vars': 'error',
       'no-var': 'error',
       'prefer-const': 'error',
+      complexity: ['warn', 8],
+      'max-depth': ['warn', 3],
+      'max-lines-per-function': ['warn', { max: 50, skipBlankLines: true, skipComments: true }],
     },
+  },
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+      },
+    },
+    rules: {
+      'max-lines-per-function': 'off',
+    },
+  },
+  {
+    ignores: ['node_modules/**', 'coverage/**', 'dist/**', 'docs/**', 'reports/**', 'profiles/**'],
   },
 ];
