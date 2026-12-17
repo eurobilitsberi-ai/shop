@@ -1,0 +1,6 @@
+node_modules/
+.venv/
+before/
+after/
+logs/
+package-lock.json
