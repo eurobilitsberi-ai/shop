@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Shop API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('статус 200', () => pm.response.to.have.status(200));",
+              "pm.test('status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /devices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/devices"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('статус 200', () => pm.response.to.have.status(200));",
+              "pm.test('возвращает массив', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /devices/abc (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/devices/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('статус 400', () => pm.response.to.have.status(400));",
+              "pm.test('содержит error', () => pm.expect(pm.response.json()).to.have.property('error'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /cart/total (валидная корзина)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"items\":[{\"price\":\"450.00\",\"quantity\":2}]}"
+        },
+        "url": "{{baseUrl}}/cart/total"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('статус 200', () => pm.response.to.have.status(200));",
+              "pm.test('total равен 810', () => pm.expect(pm.response.json().total).to.eql(810));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /cart/total (ошибка цены 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"items\":[{\"price\":\"1 200,50\",\"quantity\":1}]}"
+        },
+        "url": "{{baseUrl}}/cart/total"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('статус 400', () => pm.response.to.have.status(400));",
+              "pm.test('содержит error', () => pm.expect(pm.response.json()).to.have.property('error'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
