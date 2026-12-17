@@ -4,12 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "report": ".venv/bin/python tools/report.py",
     "lint": "eslint src tools",
-    "format": "prettier --write \"src/**/*.js\" \"tools/**/*.js\""
+    "format": "prettier --write \"src/**/*.js\" \"tools/**/*.js\"",
+    "test:coverage": "jest --coverage"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +25,7 @@
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
+    "jest": "^30.5.2",
     "prettier": "^3.10.3"
   }
 }
