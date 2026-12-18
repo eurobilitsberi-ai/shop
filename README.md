@@ -32,3 +32,8 @@ curl http://localhost:3000/health
 ![Sequence](docs/diagrams/sequence.png)
 
 ###
+## Запуск в Docker
+Сборка и запуск контейнеров описаны в [docs/docker.md](docs/docker.md):
+- `docker build -t shop-api:0.1.0 .`
+- `docker build -f worker/Dockerfile -t shop-worker:0.1.0 .`
+- `docker run --rm -d --name shop-api -p 3000:3000 --env-file .env shop-api:0.1.0`

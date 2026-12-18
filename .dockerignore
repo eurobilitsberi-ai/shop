@@ -1,0 +1,27 @@
+# зависимости — ставятся внутри образа заново
+node_modules
+web/node_modules
+.venv
+__pycache__
+
+# секреты — никогда не попадают в образ
+.env
+.env.test
+
+# история Git, артефакты сборки, тесты и отчёты
+.git
+.gitignore
+dist
+web/dist
+build
+*.egg-info
+tests
+coverage
+reports
+profiles
+backups
+
+# локальная документация и настройки редактора
+docs/jsdoc
+.vscode
+.github
