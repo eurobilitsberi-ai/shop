@@ -13,9 +13,7 @@ def temp_env(tmp_path, monkeypatch):
     """Временный .env: подменяем загрузку файла на наш каталог."""
     env_path = tmp_path / ".env"
     env_path.write_text("DB_NAME=shop_test\nDB_HOST=127.0.0.1\n", encoding="utf-8")
-    monkeypatch.setattr(
-        report, "load_dotenv", lambda *a, **k: load_dotenv(env_path, override=True)
-    )
+    monkeypatch.setattr(report, "load_dotenv", lambda *a, **k: load_dotenv(env_path, override=True))
     monkeypatch.delenv("DB_NAME", raising=False)
     return env_path
 
