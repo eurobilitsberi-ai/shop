@@ -19,4 +19,24 @@ module.exports = [
       'prefer-const': 'error',
     },
   },
+  {
+    files: ['web/src/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+      },
+    },
+  },
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+      },
+    },
+  },
+  {
+    ignores: ['node_modules/**', 'web/node_modules/**', 'web/dist/**', 'coverage/**', 'dist/**', 'build/**', 'reports/**', 'profiles/**'],
+  },
 ];

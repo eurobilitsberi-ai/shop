@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог магазина</title>
+</head>
+
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Каталог магазина</h1>
+      <span id="app-version" class="badge">v0.0.0</span>
+    </header>
+    <div class="toolbar">
+      <input id="search-input" type="search" placeholder="Поиск по названию (от 2 символов)..." />
+      <button id="reset-btn" type="button">Сбросить</button>
+    </div>
+    <p id="status" class="status">Загрузка...</p>
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Название</th>
+          <th>Категория</th>
+          <th>Цена</th>
+        </tr>
+      </thead>
+      <tbody id="catalog-body"></tbody>
+    </table>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
