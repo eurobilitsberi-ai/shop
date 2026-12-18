@@ -37,3 +37,9 @@ curl http://localhost:3000/health
 - `docker build -t shop-api:0.1.0 .`
 - `docker build -f worker/Dockerfile -t shop-worker:0.1.0 .`
 - `docker run --rm -d --name shop-api -p 3000:3000 --env-file .env shop-api:0.1.0`
+
+## Запуск через Docker Compose
+1. Скопируйте `.env.example` в `.env` и заполните пароли (`DB_PASSWORD`, `MYSQL_ROOT_PASSWORD`).
+2. Поднимите весь стек одной командой: `docker compose up -d --build`.
+3. Примените миграции и начальные данные:
+   `docker compose exec -T mysql sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' < db/migrations/001_create_tables.sql`
